@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Become a member — PerfPath</title>
+<meta name="description" content="A reference atlas, preference cards for every surgeon, a research feed, and a calendar. Built for perfusionists." />
+<meta name="theme-color" content="#000000" />
+<link rel="icon" href="https://app.perfpath.com/brand/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #000; --card: #0A0A0A;
+    --line: rgba(255,255,255,.10); --line2: rgba(255,255,255,.18);
+    --dim: rgba(255,255,255,.58); --faint: rgba(255,255,255,.35);
+    --red: #E5484D; --blue: #4C8DF6; --green: #3DD68C;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: #fff; font-family: 'Geist', system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: .14em; font-size: 15px; }
+  .brand svg { width: 22px; height: 26px; }
+  .p2 { color: var(--red); }
+  .nav-r { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+  .nav-r .link { color: var(--dim); transition: color .15s; }
+  .nav-r .link:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line2); transition: all .15s; }
+  .btn:hover { border-color: rgba(255,255,255,.4); }
+  .btn.solid { background: #fff; color: #000; border-color: #fff; }
+  .btn.solid:hover { background: rgba(255,255,255,.88); }
+  .btn.lg { padding: 13px 22px; font-size: 15px; }
+
+  /* hero */
+  .hero { padding: 84px 0 24px; text-align: center; position: relative; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px 260px at 30% 0%, rgba(76,141,246,.14), transparent 70%), radial-gradient(600px 260px at 70% 0%, rgba(229,72,77,.12), transparent 70%); pointer-events: none; }
+  h1 { font-size: clamp(38px, 7vw, 66px); line-height: 1.04; letter-spacing: -.035em; font-weight: 600; max-width: 780px; margin: 0 auto; position: relative; }
+  .grad { background: linear-gradient(90deg, var(--blue), var(--red)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .sub { color: var(--dim); font-size: clamp(16px, 2.2vw, 19px); max-width: 520px; margin: 20px auto 0; position: relative; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; position: relative; }
+  .fine { color: var(--faint); font-size: 12.5px; margin-top: 14px; position: relative; }
+
+  /* phone frame */
+  .phone { width: 100%; max-width: 270px; margin: 0 auto; border: 1px solid var(--line2); border-radius: 34px; padding: 8px; background: #050505; box-shadow: 0 40px 90px -40px rgba(76,141,246,.35); position: relative; }
+  .phone .screen { border-radius: 26px; overflow: hidden; background: var(--card); aspect-ratio: 9 / 19; display: flex; align-items: center; justify-content: center; }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone .ph { color: var(--faint); font-size: 12px; text-align: center; padding: 20px; }
+  .hero .phone { margin-top: 48px; }
+
+  /* feature blocks */
+  .feat { padding: 80px 0; border-top: 1px solid var(--line); }
+  .feat .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .feat.rev .copy { order: 2; }
+  .eyebrow { font-family: 'Geist Mono', monospace; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin-bottom: 12px; }
+  h2 { font-size: clamp(28px, 4.4vw, 40px); letter-spacing: -.03em; line-height: 1.1; font-weight: 600; }
+  .lead { color: var(--dim); font-size: 18px; margin-top: 14px; max-width: 420px; }
+  .tiny { color: var(--faint); font-size: 13px; margin-top: 14px; max-width: 420px; }
+
+  /* simple lists */
+  .band { padding: 72px 0; border-top: 1px solid var(--line); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .cell { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 22px; }
+  .cell h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .cell p { color: var(--dim); font-size: 14.5px; }
+
+
+  /* stage tabs */
+  .tabs { display: inline-flex; border: 1px solid var(--line2); border-radius: 10px; padding: 3px; margin-top: 28px; background: var(--card); }
+  .tab { font: inherit; font-size: 14px; font-weight: 500; color: var(--dim); background: none; border: 0; padding: 8px 18px; border-radius: 7px; cursor: pointer; transition: all .15s; }
+  .tab:hover { color: #fff; }
+  .tab[aria-selected="true"] { background: #fff; color: #000; }
+  .panel { display: none; margin-top: 24px; }
+  .panel.on { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .cell .dot { width: 7px; height: 7px; border-radius: 50%; display: block; margin-bottom: 14px; }
+
+  .final { text-align: center; padding: 96px 0; border-top: 1px solid var(--line); }
+  .final .lead { margin: 14px auto 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--faint); font-size: 13px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .foot a:hover { color: #fff; }
+
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 820px) {
+    .feat .wrap, .three, .panel.on { grid-template-columns: 1fr; }
+    .feat .wrap { gap: 36px; text-align: center; }
+    .feat.rev .copy { order: 0; }
+    .lead, .tiny { margin-left: auto; margin-right: auto; }
+    .feat { padding: 56px 0; } .hero { padding-top: 56px; }
+    .nav-r .link { display: none; }
+  }
+
+  .nav-r .link { display: inline !important; }
+  .legal { color: var(--faint); font-size: 12px; margin-top: 18px; max-width: 760px; line-height: 1.6; }
+  .foot a { text-decoration: underline; text-decoration-color: rgba(255,255,255,.2); text-underline-offset: 3px; }
+  .callout { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 22px 24px; max-width: 760px; margin: 0 auto; text-align: left; color: var(--dim); font-size: 15px; }
+  .callout b { color: #fff; font-weight: 500; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 2px; font-size: 16px; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--faint); font-size: 20px; font-weight: 300; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--dim); font-size: 15px; padding: 0 2px 20px; max-width: 680px; }
+  details a, .callout a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.3); color: #fff; }
+  .faq { max-width: 760px; margin: 28px auto 0; }
+  .center { text-align: center; }
+  .center h2 { margin-left: auto; margin-right: auto; }
+  .page { padding: 72px 0 40px; }
+  .ways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+  .steps { list-style: none; counter-reset: s; margin-top: 24px; display: grid; gap: 12px; }
+  .steps li { counter-increment: s; display: flex; gap: 14px; color: var(--dim); font-size: 15.5px; }
+  .steps li::before { content: counter(s); font-family: 'Geist Mono', monospace; font-size: 12px; color: #000; background: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  @media (max-width: 820px) { .ways { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="/" class="brand" aria-label="PerfPath">
+      <svg viewBox="8 4 36 42" fill="none" aria-hidden="true">
+        <path d="M26 9A10 10 0 0 1 26 29" stroke="#E5484D" stroke-width="4.5"/>
+        <path d="M26 29A10 10 0 0 1 26 9" stroke="#4C8DF6" stroke-width="4.5"/>
+        <path d="M16 41V19" stroke="#4C8DF6" stroke-width="4.5" stroke-linecap="round"/>
+        <polygon points="6.5,0 -3,-6 -3,6" fill="#4C8DF6" transform="translate(16 34) rotate(90)"/>
+        <polygon points="6.5,0 -3,-6 -3,6" fill="#E5484D" transform="translate(36 19) rotate(-90)"/>
+      </svg>
+      <span>PERF<span class="p2">PATH</span></span>
+    </a>
+    <div class="nav-r">
+      <a class="link" href="https://app.perfpath.com/login" style="display:inline">Log in</a>
+      <a class="btn solid" href="https://app.perfpath.com/signup">Get started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap" style="max-width:760px">
+    <div class="eyebrow">Become a member</div>
+    <h1 style="text-align:left;margin:0;font-size:clamp(34px,6vw,52px)">Help build PerfPath.</h1>
+    <p class="sub" style="margin:20px 0 0;text-align:left;max-width:600px">PerfPath is built by students and practicing perfusionists. If you would like to contribute, we would like to hear from you.</p>
+    <div class="cta-row" style="justify-content:flex-start">
+      <a class="btn solid lg" href="mailto:support@perfpath.com?subject=PerfPath%20membership%20request&body=Name%3A%0ARole%20%28student%2C%20pre-applicant%2C%20CCP%2C%20other%29%3A%0AProgram%20or%20workplace%3A%0ALocation%20%28city/state%29%3A%0AHow%20would%20you%20like%20to%20help%20%28content%2C%20review%2C%20design%2C%20development%2C%20other%29%3A%0AA%20bit%20about%20your%20experience%3A%0A">Request to join</a>
+    </div>
+    <p class="fine" style="text-align:left">This opens an email to support@perfpath.com. We reply to every request.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap" style="max-width:760px">
+    <div class="eyebrow">Ways to contribute</div>
+    <h2>Where we need help.</h2>
+    <div class="ways">
+      <div class="cell"><h3>Clinical review</h3><p>Certified perfusionists who can review Atlas entries and approve them for publication.</p></div>
+      <div class="cell"><h3>Content</h3><p>Students and clinicians who can draft procedures, drugs, protocols, and equipment references.</p></div>
+      <div class="cell"><h3>Design and development</h3><p>Help improve the app, from interface design to code.</p></div>
+      <div class="cell"><h3>Feedback</h3><p>Use PerfPath, report errors, and tell us what would make it more useful in practice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:760px">
+    <div class="eyebrow">How it works</div>
+    <h2>Getting started.</h2>
+    <ol class="steps">
+      <li>Select <b style="color:#fff;font-weight:500">Request to join</b> and send the email. Please include your role, program or workplace, and how you would like to help.</li>
+      <li>We review each request and reply by email.</li>
+      <li>Approved members are added to the team and given access based on how they will contribute.</li>
+    </ol>
+    <div class="callout" style="margin:32px 0 0">Reviewers and contributors are asked to follow community guidelines, including never including patient-identifying information. Clinical content is reviewed before it is marked as reviewed.</div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Questions?</h2>
+    <p class="lead">Email <a href="mailto:support@perfpath.com" style="text-decoration:underline;text-underline-offset:3px">support@perfpath.com</a>.</p>
+    <div class="cta-row"><a class="btn lg" href="/">Back to home</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>PERF<span class="p2">PATH</span> &nbsp;&copy; 2026 &middot; Built by the perfusion community.</span>
+      <span><a href="/#faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="/join.html">Become a member</a> &nbsp;&middot;&nbsp; <a href="mailto:support@perfpath.com">support@perfpath.com</a> &nbsp;&middot;&nbsp; <a href="https://app.perfpath.com/privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="https://app.perfpath.com/terms">Terms</a></span>
+    </div>
+    <p class="legal">PerfPath is an independent educational tool and is not affiliated with or endorsed by ABCP. Content is community-contributed, is provided for educational reference only, and may contain errors or be out of date. It does not replace your institution's protocols or clinical judgment.</p>
+  </div>
+</footer>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === t.dataset.p));
+  }));
+</script>
+</body>
+</html>

@@ -98,13 +98,36 @@
     .feat { padding: 56px 0; } .hero { padding-top: 56px; }
     .nav-r .link { display: none; }
   }
+
+  .nav-r .link { display: inline !important; }
+  .legal { color: var(--faint); font-size: 12px; margin-top: 18px; max-width: 760px; line-height: 1.6; }
+  .foot a { text-decoration: underline; text-decoration-color: rgba(255,255,255,.2); text-underline-offset: 3px; }
+  .callout { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 22px 24px; max-width: 760px; margin: 0 auto; text-align: left; color: var(--dim); font-size: 15px; }
+  .callout b { color: #fff; font-weight: 500; }
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 2px; font-size: 16px; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--faint); font-size: 20px; font-weight: 300; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--dim); font-size: 15px; padding: 0 2px 20px; max-width: 680px; }
+  details a, .callout a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.3); color: #fff; }
+  .faq { max-width: 760px; margin: 28px auto 0; }
+  .center { text-align: center; }
+  .center h2 { margin-left: auto; margin-right: auto; }
+  .page { padding: 72px 0 40px; }
+  .ways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+  .steps { list-style: none; counter-reset: s; margin-top: 24px; display: grid; gap: 12px; }
+  .steps li { counter-increment: s; display: flex; gap: 14px; color: var(--dim); font-size: 15.5px; }
+  .steps li::before { content: counter(s); font-family: 'Geist Mono', monospace; font-size: 12px; color: #000; background: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  @media (max-width: 820px) { .ways { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap nav-in">
-    <a href="#" class="brand" aria-label="PerfPath">
+    <a href="/" class="brand" aria-label="PerfPath">
       <svg viewBox="8 4 36 42" fill="none" aria-hidden="true">
         <path d="M26 9A10 10 0 0 1 26 29" stroke="#E5484D" stroke-width="4.5"/>
         <path d="M26 29A10 10 0 0 1 26 9" stroke="#4C8DF6" stroke-width="4.5"/>
@@ -115,10 +138,7 @@
       <span>PERF<span class="p2">PATH</span></span>
     </a>
     <div class="nav-r">
-      <a class="link" href="#atlas">Atlas</a>
-      <a class="link" href="#cards">Preference cards</a>
-      <a class="link" href="#calendar">Calendar</a>
-      <a class="link" href="https://app.perfpath.com/login">Log in</a>
+      <a class="link" href="https://app.perfpath.com/login" style="display:inline">Log in</a>
       <a class="btn solid" href="https://app.perfpath.com/signup">Get started</a>
     </div>
   </div>
@@ -127,23 +147,24 @@
 <header class="hero">
   <div class="wrap">
     <h1>The perfusion reference that <span class="grad">travels with you.</span></h1>
-    <p class="sub">Look things up fast. Remember how every surgeon likes it. Stay on top of what's new.</p>
+    <p class="sub">A shared reference for perfusionists. Access procedures and drugs quickly, keep each surgeon's preferences organized, and follow current research.</p>
     <div class="cta-row">
       <a class="btn solid lg" href="https://app.perfpath.com/signup">Create free account</a>
-      <a class="btn lg" href="#atlas">See how it works</a>
+      <a class="btn lg" href="#features">Learn more</a>
     </div>
     <p class="fine">Free for students. Your data is never sold or shared.</p>
     <div class="phone rv"><div class="screen"><img src="/home.png" alt="PerfPath home screen" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add /home.png'}))"></div></div>
   </div>
 </header>
 
+<div id="features"></div>
 <section class="feat" id="atlas">
   <div class="wrap">
     <div class="copy rv">
       <div class="eyebrow">Atlas</div>
-      <h2>Look it up in two taps.</h2>
-      <p class="lead">Procedures and drugs in one clean, searchable place.</p>
-      <p class="tiny">Entries are reference drafts, being reviewed by certified perfusionists.</p>
+      <h2>Clinical reference, organized.</h2>
+      <p class="lead">Procedures and drugs in one searchable place, structured around how a case runs.</p>
+      <p class="tiny">Community-contributed and provided for educational reference. Entries are marked as drafts until reviewed by a certified perfusionist.</p>
     </div>
     <div class="phone rv"><div class="screen"><img src="/atlas.png" alt="PerfPath Atlas" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add /atlas.png'}))"></div></div>
   </div>
@@ -153,8 +174,8 @@
   <div class="wrap">
     <div class="copy rv">
       <div class="eyebrow">Preference cards</div>
-      <h2>Every surgeon, remembered.</h2>
-      <p class="lead">Save what's typical for each surgeon and site. Only note what's different.</p>
+      <h2>Surgeon and site preferences, organized.</h2>
+      <p class="lead">Record each surgeon's typical approach by site, and note only what differs.</p>
     </div>
     <div class="phone rv"><div class="screen"><img src="/cards.png" alt="PerfPath preference cards" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add /cards.png'}))"></div></div>
   </div>
@@ -164,8 +185,8 @@
   <div class="wrap">
     <div class="copy rv">
       <div class="eyebrow">Calendar</div>
-      <h2>Your week, with reminders.</h2>
-      <p class="lead">Cases, rotations, and deadlines in one place. Set a time and an alert.</p>
+      <h2>Your schedule, with reminders.</h2>
+      <p class="lead">Track cases, rotations, and deadlines, with timed alerts.</p>
     </div>
     <div class="phone rv"><div class="screen"><img src="/calendar.png" alt="PerfPath calendar" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add /calendar.png'}))"></div></div>
   </div>
@@ -175,8 +196,8 @@
   <div class="wrap">
     <div class="copy rv">
       <div class="eyebrow">Research</div>
-      <h2>What's new, with dates.</h2>
-      <p class="lead">Recent perfusion papers, newest first. Tap to read at the source.</p>
+      <h2>Current literature.</h2>
+      <p class="lead">Recent perfusion publications from PubMed, newest first, with publication dates.</p>
     </div>
     <div class="phone rv"><div class="screen"><img src="/research.png" alt="PerfPath research feed" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add /research.png'}))"></div></div>
   </div>
@@ -186,9 +207,9 @@
   <div class="wrap">
     <div class="copy rv">
       <div class="eyebrow">Case log</div>
-      <h2>Your log, ready to submit.</h2>
-      <p class="lead">Track progress toward the ABCP minimums and export a clean PDF.</p>
-      <p class="tiny">Always confirm current requirements at abcp.org before you submit.</p>
+      <h2>Case logging and ABCP tracking.</h2>
+      <p class="lead">Log cases, monitor progress toward ABCP minimums, and export a formatted PDF.</p>
+      <p class="tiny">Requirements change. Always confirm the current version at abcp.org before you submit.</p>
     </div>
     <div class="phone rv"><div class="screen"><img src="/log.png" alt="PerfPath case log" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add /log.png'}))"></div></div>
   </div>
@@ -203,21 +224,47 @@
       <button class="tab" role="tab" aria-selected="false" data-p="stu">Students</button>
       <button class="tab" role="tab" aria-selected="false" data-p="ccp">CCPs</button>
     </div>
-
     <div class="panel on" id="pre">
-      <div class="cell"><span class="dot" style="background:var(--blue)"></span><h3>See the work</h3><p>The Atlas shows how a case is typically run, in plain steps.</p></div>
-      <div class="cell"><span class="dot" style="background:var(--green)"></span><h3>Follow the field</h3><p>A research feed of recent perfusion papers, with dates.</p></div>
-      <div class="cell"><span class="dot" style="background:var(--red)"></span><h3>Stay on deadlines</h3><p>Keep applications and prerequisites on your calendar.</p></div>
+      <div class="cell"><span class="dot" style="background:var(--blue)"></span><h3>Explore the profession</h3><p>See how a case is typically run, in clear, structured steps.</p></div>
+      <div class="cell"><span class="dot" style="background:var(--green)"></span><h3>Follow the field</h3><p>Read recent perfusion research as it is published.</p></div>
+      <div class="cell"><span class="dot" style="background:var(--red)"></span><h3>Plan ahead</h3><p>Keep application deadlines and prerequisites on one calendar.</p></div>
     </div>
     <div class="panel" id="stu">
-      <div class="cell"><span class="dot" style="background:var(--blue)"></span><h3>Look things up fast</h3><p>Procedures, drugs, and your protocols, searchable between cases.</p></div>
-      <div class="cell"><span class="dot" style="background:var(--red)"></span><h3>Log and track</h3><p>Case log with ABCP progress and a PDF export when you're ready.</p></div>
-      <div class="cell"><span class="dot" style="background:var(--green)"></span><h3>Remember every surgeon</h3><p>Preference cards for each rotation site and surgeon.</p></div>
+      <div class="cell"><span class="dot" style="background:var(--blue)"></span><h3>Quick reference</h3><p>Procedures, drugs, and protocols, searchable between cases.</p></div>
+      <div class="cell"><span class="dot" style="background:var(--red)"></span><h3>Case tracking</h3><p>Monitor ABCP progress and export your log when you are ready.</p></div>
+      <div class="cell"><span class="dot" style="background:var(--green)"></span><h3>Surgeon preferences</h3><p>Keep preferences organized for every rotation site.</p></div>
     </div>
     <div class="panel" id="ccp">
-      <div class="cell"><span class="dot" style="background:var(--red)"></span><h3>Covering a new site</h3><p>Keep surgeon and site preferences in one place, ready when you travel or cover.</p></div>
-      <div class="cell"><span class="dot" style="background:var(--blue)"></span><h3>Stay current</h3><p>Recent research at a glance, and a quick check when a case is outside your usual.</p></div>
+      <div class="cell"><span class="dot" style="background:var(--red)"></span><h3>Covering a new site</h3><p>Keep surgeon and site preferences in one place for covering and travel assignments.</p></div>
+      <div class="cell"><span class="dot" style="background:var(--blue)"></span><h3>Stay current</h3><p>Follow new research and check reference material outside your usual cases.</p></div>
       <div class="cell"><span class="dot" style="background:var(--green)"></span><h3>Coming next</h3><p>Recertification tracking and a job board.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band center" id="community">
+  <div class="wrap">
+    <div class="eyebrow">Community</div>
+    <h2>Built with the perfusion community.</h2>
+    <div class="callout" style="margin-top:28px">
+      <p>PerfPath is a collaboration between students and practicing perfusionists. Content is contributed and reviewed by the community, and we do not guarantee its accuracy. It is provided for educational reference and should always be checked against your institution's protocols.</p>
+      <p style="margin-top:12px">Want to help improve it? <a href="/join.html"><b>Become a member</b></a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">FAQ</div><h2>Frequently asked questions</h2></div>
+    <div class="faq">
+  <details><summary>Is PerfPath free?</summary><p>Yes. PerfPath is free for students. Some advanced features may be offered as optional upgrades in the future.</p></details>
+  <details><summary>How accurate is the information?</summary><p>PerfPath is a community collaboration. Content is contributed by students and practicing perfusionists and is provided for educational reference only. It may contain errors or be out of date, and it is not a substitute for your institution's protocols, your preceptor, or clinical judgment. Always verify against your program or facility's current policies. If you spot a mistake, please tell us at <a href="mailto:support@perfpath.com">support@perfpath.com</a>.</p></details>
+  <details><summary>Who writes and reviews the content?</summary><p>The community does. Reference entries are marked as drafts until they have been reviewed by a certified perfusionist. If you would like to contribute or review, see <a href="/join.html">Become a member</a>.</p></details>
+  <details><summary>Is my data private?</summary><p>Yes. Your case logs, notes, and preference cards are visible only to you. Your data is never sold or shared, and you can delete your data or your account at any time. Please do not enter patient names or other identifying information.</p></details>
+  <details><summary>Is the case log an official ABCP document?</summary><p>No. PerfPath is independent and is not affiliated with or endorsed by ABCP. The case log and PDF export follow the format ABCP currently asks for, but requirements change. Always confirm the current version at abcp.org before you submit.</p></details>
+  <details><summary>Does PerfPath replace my program's protocols?</summary><p>No. The Atlas is a general starting reference. Practice varies by surgeon, site, and patient, which is why preference cards exist.</p></details>
+  <details><summary>How can I get involved?</summary><p>We welcome students and certified perfusionists who want to help build and review content. Visit <a href="/join.html">Become a member</a> to apply.</p></details>
+  <details><summary>Who do I contact with questions?</summary><p>Email <a href="mailto:support@perfpath.com">support@perfpath.com</a>.</p></details>
     </div>
   </div>
 </section>
@@ -234,12 +281,14 @@
 </section>
 
 <footer>
-  <div class="wrap foot">
-    <span>PERF<span class="p2">PATH</span> &nbsp;&copy; 2026 &middot; Built from inside the pipeline.</span>
-    <span><a href="https://app.perfpath.com/privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="https://app.perfpath.com/terms">Terms</a></span>
+  <div class="wrap">
+    <div class="foot">
+      <span>PERF<span class="p2">PATH</span> &nbsp;&copy; 2026 &middot; Built by the perfusion community.</span>
+      <span><a href="/#faq">FAQ</a> &nbsp;&middot;&nbsp; <a href="/join.html">Become a member</a> &nbsp;&middot;&nbsp; <a href="mailto:support@perfpath.com">support@perfpath.com</a> &nbsp;&middot;&nbsp; <a href="https://app.perfpath.com/privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="https://app.perfpath.com/terms">Terms</a></span>
+    </div>
+    <p class="legal">PerfPath is an independent educational tool and is not affiliated with or endorsed by ABCP. Content is community-contributed, is provided for educational reference only, and may contain errors or be out of date. It does not replace your institution's protocols or clinical judgment.</p>
   </div>
 </footer>
-
 <script>
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
